@@ -21,3 +21,6 @@ linise
 ```
 
 *(Recommended: Run inside **Windows Terminal**, **Alacritty**, or any modern TrueColor terminal emulator for full Obsidian theme rendering.)*
+
+## 📦 Custom & Pro Mission Packs (v0.2.0+)
+Extend LinISE's **AI Co-Pilot & Wizard** with custom step-by-step walkthroughs by dropping `.json` mission packs into `~/.linise/missions/` and clicking **🔄 Reload Mission Packs**. See `examples/sample_mission_pack.json` for the schema.

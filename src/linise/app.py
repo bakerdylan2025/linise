@@ -23,6 +23,20 @@ GUIDED_MISSIONS = {
     "sys_ports": {"label": "4. Troubleshooting: Check open network ports", "cmd": "ss -tulnp", "guide": "[b]Goal:[/b] List all listening TCP/UDP ports and their programs.\n\n[b]Flags:[/b] [green]-t[/green] (TCP), [green]-u[/green] (UDP), [green]-l[/green] (Listening), [green]-n[/green] (Numeric ports), [green]-p[/green] (Process name)."}
 }
 
+MISSIONS_DIR = Path.home() / ".linise" / "missions"
+
+def load_all_missions():
+    missions = dict(GUIDED_MISSIONS)
+    MISSIONS_DIR.mkdir(parents=True, exist_ok=True)
+    for jf in sorted(MISSIONS_DIR.glob("*.json")):
+        try:
+            data = json.loads(jf.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                missions.update(data)
+        except Exception:
+            continue
+    return missions
+
 def detect_distro_profile():
     distro_key = "generic"
     try:
@@ -106,6 +120,7 @@ class LinISE(App):
         self.current_cmd = ""
         self.selected_flags = []
         self.current_category = "ALL"
+        self.missions = load_all_missions()
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=True)
@@ -125,7 +140,8 @@ class LinISE(App):
                     with TabPane("✨ AI Co-Pilot & Wizard", id="tab-ai"):
                         with VerticalScroll(id="ai-scroll"):
                             yield Static("Step-by-Step Beginner Missions (Built-In)", classes="section-title")
-                            yield Select([(v["label"], k) for k, v in GUIDED_MISSIONS.items()], value="none", id="mission-select")
+                            yield Select([(v["label"], k) for k, v in self.missions.items()], value="none", id="mission-select")
+                            yield Button("🔄 Reload Mission Packs (~/.linise/missions)", id="reload-missions-btn", variant="default")
                             yield Static("AI Plain-English Command Generator (Gemini API)", classes="section-title")
                             yield Input(placeholder="Paste Gemini API Key (saved to ~/.linise_config.json)...", password=True, id="api-key-input")
                             yield Input(placeholder="Ask in plain English (e.g. 'scan 10.10.10.5 for open SSH and HTTP ports')...", id="ai-prompt-input")
@@ -176,7 +192,7 @@ class LinISE(App):
             self.current_category = str(event.value)
             self.refresh_command_list()
         elif event.select.id == "mission-select":
-            mission = GUIDED_MISSIONS.get(str(event.value), GUIDED_MISSIONS["none"])
+            mission = self.missions.get(str(event.value), self.missions["none"])
             self.query_one("#ai-explanation", Static).update(mission["guide"])
             if mission["cmd"]:
                 self.query_one("#cmd-input", Input).value = mission["cmd"]
@@ -286,6 +302,11 @@ class LinISE(App):
             Path("/tmp/linise_run.sh").write_text(self.query_one("#script-editor", TextArea).text)
             res = subprocess.run(["bash", "/tmp/linise_run.sh"], capture_output=True, text=True, timeout=20)
             self.query_one("#cmd-output", Static).update((res.stdout or res.stderr)[:5000] or "(Script finished)")
+        elif bid == "reload-missions-btn":
+            self.missions = load_all_missions()
+            sel = self.query_one("#mission-select", Select)
+            sel.set_options([(v["label"], k) for k, v in self.missions.items()])
+            self.query_one("#cmd-output", Static).update(f"Loaded {len(self.missions) - 1} missions from built-in + ~/.linise/missions/")
         elif bid == "save-key-btn":
             CONFIG_FILE.write_text(json.dumps({"gemini_api_key": self.query_one("#api-key-input", Input).value.strip()}))
             self.query_one("#cmd-output", Static).update("API Key saved to ~/.linise_config.json")

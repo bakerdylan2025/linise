@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "linise"
-version = "0.1.0"
+version = "0.2.0"
 description = "Linux Interactive Shell Environment — A PowerShell ISE-style command explorer and visual flag builder for Linux."
 readme = "README.md"
 requires-python = ">=3.9"

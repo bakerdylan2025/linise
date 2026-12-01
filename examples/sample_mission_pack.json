@@ -1,0 +1,12 @@
+{
+  "pro_vuln_scan": {
+    "label": "[PRO Pack] 1. Nmap Vulnerability & Script Audit",
+    "cmd": "nmap -sV --script=vuln -p 80,443 scanme.nmap.org",
+    "guide": "[b]Goal:[/b] Run Nmap's built-in NSE vulnerability scripts against web ports.\\n\\n[b]Step 1:[/b] [cyan]-sV[/cyan] detects exact software versions.\\n[b]Step 2:[/b] [green]--script=vuln[/green] checks those versions against known CVEs.\\n[b]Step 3:[/b] [yellow]-p 80,443[/yellow] targets HTTP/HTTPS ports only for speed."
+  },
+  "pro_nikto_audit": {
+    "label": "[PRO Pack] 2. Nikto Web Server Misconfiguration Scan",
+    "cmd": "nikto -h http://vulnweb.com -Tuning 123",
+    "guide": "[b]Goal:[/b] Scan a web server for dangerous files, outdated software, and misconfigurations.\\n\\n[b]Step 1:[/b] [cyan]-h[/cyan] specifies the target host URL.\\n[b]Step 2:[/b] [green]-Tuning 123[/green] focuses on interesting files, misconfigurations, and info disclosure."
+  }
+}
