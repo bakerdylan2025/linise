@@ -1,3 +1,5 @@
+[![PyPI version](https://shields.io)](https://pypi.org/project/linise/)
+
 # ⚡ LinISE — Linux Interactive Shell Environment
 
 **A PowerShell ISE-inspired command explorer, visual flag builder, and step-by-step AI command tutor built for Linux terminals.**
