@@ -16,7 +16,7 @@ LinISE bridges the gap for Windows users, IT students, and cybersecurity beginne
 ## 🚀 Quick Installation
 
 ```bash
-pip install linise
+pipx install linise  # or: pip install linise
 linise
 ```
 
