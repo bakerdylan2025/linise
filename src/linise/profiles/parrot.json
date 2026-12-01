@@ -1,0 +1,10 @@
+{
+  "distro_name": "Parrot Security OS",
+  "accent_color": "green",
+  "categories": {
+    "Privacy & Anonymity": ["tor", "proxychains4", "macchanger", "openvpn"],
+    "Recon & Network": ["nmap", "wireshark", "tcpdump", "dig", "whois"],
+    "Forensics & Files": ["binwalk", "exiftool", "strings", "find", "grep"]
+  },
+  "curated_flags": {}
+}

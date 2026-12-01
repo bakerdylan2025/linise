@@ -1,0 +1,10 @@
+{
+  "distro_name": "Standard Linux",
+  "accent_color": "yellow",
+  "categories": {
+    "Files & Search": ["ls", "find", "grep", "tar", "chmod", "chown", "rsync"],
+    "Networking": ["ip", "ss", "ping", "curl", "wget", "dig", "ssh"],
+    "System & Processes": ["ps", "top", "df", "du", "systemctl", "journalctl"]
+  },
+  "curated_flags": {}
+}

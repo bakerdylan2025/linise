@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linise"
+version = "0.1.0"
+description = "Linux Interactive Shell Environment — A PowerShell ISE-style command explorer and visual flag builder for Linux."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["textual>=0.50.0"]
+
+[project.scripts]
+linise = "linise.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+linise = ["profiles/*.json"]

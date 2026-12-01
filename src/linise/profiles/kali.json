@@ -1,0 +1,40 @@
+{
+  "distro_name": "Kali Linux",
+  "accent_color": "cyan",
+  "categories": {
+    "Recon & Scanning": ["nmap", "masscan", "netdiscover", "whois", "dig", "enum4linux"],
+    "Web & Fuzzing": ["gobuster", "ffuf", "nikto", "sqlmap", "whatweb", "curl"],
+    "Passwords & Cracking": ["hydra", "john", "hashcat", "crunch"],
+    "System & Files": ["grep", "find", "chmod", "tar", "ss", "ps"]
+  },
+  "curated_flags": {
+    "nmap": {
+      "target_label": "Target IP / Subnet (e.g. 192.168.1.1)",
+      "flags": [
+        {"flag": "-sV", "desc": "Probe open ports to determine service/version info"},
+        {"flag": "-sC", "desc": "Run default NSE reconnaissance scripts"},
+        {"flag": "-O", "desc": "Enable OS detection"},
+        {"flag": "-p-", "desc": "Scan all 65,535 ports"},
+        {"flag": "-T4", "desc": "Aggressive timing template (faster scan)"},
+        {"flag": "-Pn", "desc": "Skip host discovery (treat host as online)"}
+      ]
+    },
+    "gobuster": {
+      "target_label": "Subcommand & URL (e.g. dir -u http://target.com -w /usr/share/wordlists/dirb/common.txt)",
+      "flags": [
+        {"flag": "-x php,html,txt", "desc": "File extensions to search for"},
+        {"flag": "-t 50", "desc": "Number of concurrent threads (50)"},
+        {"flag": "-k", "desc": "Skip SSL certificate verification"},
+        {"flag": "-q", "desc": "Quiet mode (hide banner)"}
+      ]
+    },
+    "hydra": {
+      "target_label": "Target & Service (e.g. -l admin -P /usr/share/wordlists/rockyou.txt 10.10.10.5 ssh)",
+      "flags": [
+        {"flag": "-V", "desc": "Verbose mode (show login+pass combination)"},
+        {"flag": "-f", "desc": "Exit after the first found login/password pair"},
+        {"flag": "-t 4", "desc": "Limit parallel tasks to 4 (prevents lockouts)"}
+      ]
+    }
+  }
+}
